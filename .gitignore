@@ -1,0 +1,9 @@
+
+**/model/*
+
+ProGen2_AMP_Generation.zip
+config.json
+generation_config.json
+model.safetensors
+tokenizer.json
+__pycache__

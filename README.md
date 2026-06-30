@@ -12,7 +12,7 @@ Integrantes do Grupo
 ##  Sobre o Projeto
 O objetivo deste projeto é desenvolver um pipeline de Inteligência Artificial para a descoberta e design de **Peptídeos Antimicrobianos (AMPs)** — pequenas cadeias de aminoácidos capazes de eliminar bactérias, representando uma alternativa promissora aos antibióticos tradicionais.
 
-O projeto utiliza uma abordagem de triagem em três etapas, geração com um modelo especializado em proteínas, filtragem através de um modelo de linguagem biológica e validação por meio de um preditor específico para AMPs.
+O projeto utiliza uma abordagem de triagem em três etapas, geração com um modelo especializado em proteínas, filtragem através de um modelo de linguagem biológica e validação por meio de um pregit branchditor específico para AMPs.
 
 ##  Arquitetura do Pipeline
 
@@ -27,7 +27,7 @@ O fluxo de dados do projeto é estritamente linear e composto por três módulos
 * **Linguagem Principal:** Python
 * **Modelos e Frameworks:** PyTorch / Transformers (Hugging Face) / BioTransformers
 * **Datasets e Pesos:** Base AMPLify para ajuste do ProGen2 e preditores pré-treinados (ESM-2, AMP-BERT)
-* **Ambiente de Execução:** Kaggle (utilizado para armazenamento do dataset e processamento pesado em GPU)
+* **Ambiente de Execução:** Kaggle (utilizado para armazenamento do dataset e processamento em GPU)
 
 ##  Como Executar o Projeto
 
@@ -35,9 +35,10 @@ Dado o custo computacional do ProGen2 e do ESM-2, os experimentos são executado
 
 ### 1. Execução no Kaggle
 Os notebooks estruturados para cada etapa do pipeline estão organizados da seguinte forma:
-* [`[Link para o Notebook 01 - Fine-Tuning do ProGen2]`](#)
-* [`[Link para o Notebook 02 - Geração e Filtragem com ESM-2]`](#)
-* [`[Link para o Notebook 03 - Predição Final com AMP-BERT]`](#)
+* [`[Link para o Notebook 01 - Fine-Tuning do ProGen2 | ESM2]`](https://www.kaggle.com/code/thiagovsrezende/progen2-finetuning-amp)
+* [`[Link para o Notebook 02 - Geração e Predição Final ESM2 + AMP-BERT]`](https://www.kaggle.com/code/thiagovsrezende/progen2-amp-generation)
+
+O segundo notebook contém todo código encontrado neste github + os modelos treinados
 
 ### 2. Análise Local dos Resultados
 Para replicar os scripts de análise gráfica ou processar arquivos gerados pelos notebooks:
@@ -51,6 +52,6 @@ cd [NOME-DO-REPO]
 pip install -r requirements.txt
 
 # Script de exemplo para ler o relatório final do AMP-BERT
-python src/analyze_results.py --input data/amp_bert_output.csv
+python src/analyze_results.py --input data/amp_bert_output.txt
 
 
